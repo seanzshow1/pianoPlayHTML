@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+</head>
+
+<body>
+    <style>
+        #sq1 {
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+
+        #sq1.clicked {
+            transform: scale(1.5);
+        }
+
+
+        #sq2 {
+            filter: brightness(0.55) saturate(0.8);
+            transition: filter 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #sq2.clicked {
+            filter: brightness(1.5) saturate(3) contrast(1.3) hue-rotate(15deg) drop-shadow(0px 0px 60px rgba(247, 180, 50, 1));
+        }
+
+        #sq3 {
+            filter: brightness(1.2) saturate(1.6) drop-shadow(0px 0px 50px rgba(247, 220, 156, 0.85));
+        }
+
+        #sq4 {
+            filter: brightness(1) hue-rotate(0deg) saturate(1);
+            transition: filter 0.4s ease;
+        }
+
+        #sq4.clicked {
+            animation: crazyFilter 1.2s ease forwards;
+        }
+
+        @keyframes crazyFilter {
+            0% {
+                filter: brightness(1) hue-rotate(0deg) saturate(1);
+            }
+
+            20% {
+                filter: brightness(1.4) hue-rotate(90deg) saturate(3) blur(1px);
+            }
+
+            40% {
+                filter: brightness(0.7) hue-rotate(180deg) saturate(4) contrast(2);
+            }
+
+            60% {
+                filter: brightness(1.6) hue-rotate(270deg) saturate(2) blur(0.5px);
+            }
+
+            80% {
+                filter: brightness(1.2) hue-rotate(320deg) saturate(3) contrast(1.5);
+            }
+
+            100% {
+                filter: brightness(1.3) hue-rotate(360deg) saturate(1.8) drop-shadow(0px 0px 40px rgba(180, 100, 255, 0.9));
+            }
+        }
+
+        /* Lay the four images out in a row */
+        .image-row {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 15vh;
+            height: 320px;
+            /* gives sq4 vertical travel room for the tempo drag */
+            position: relative;
+            /* needed so sq4's drag position can be measured against this row */
+        }
+
+        .image-row img {
+            max-width: 200px;
+        }
+    </style>
+
+    <div class="wrapper">
+        <div class="content">
+            <div class="image-row" id="image-row">
+                <img id="sq1" can-toggle src="./images/1.png" />
+                <img id="sq2" can-toggle src="./images/2.png" />
+                <img id="sq3" can-spin src="./images/3.png" />
+                <img id="sq4" can-toggle can-move can-move-bounds="image-row" src="./images/4.png" />
+            </div>
+        </div>
+    </div>
+
+
+
+    <script type="module">
+        import { playhtml } from 'https://unpkg.com/playhtml';
+        playhtml.init();
+        window.playhtml = playhtml;
+    </script>
+    <script src="engine.js"></script>
+    <script src="bridge.js"></script>
+</body>
+
+</html>
